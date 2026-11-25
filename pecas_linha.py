@@ -1,3 +1,6 @@
+from tabuleiro import vazio
+
+
 def caminho_livre(tabuleiro, origem, destino) -> bool:
     """
     Função para verificar se o caminho está livre;
@@ -30,7 +33,7 @@ def caminho_livre(tabuleiro, origem, destino) -> bool:
 
     #Verificação de fato: Enquanto a posição atual for diferente do destino, verificamos se a casa atual está vazia ou não.
     while (linha_atual, col_atual) != (linha_des, col_des):
-        if tabuleiro[linha_atual][col_atual] != ".":
+        if tabuleiro[linha_atual][col_atual] != vazio:
             return False
 
         linha_atual += passo_linha
@@ -63,7 +66,7 @@ def movimento_torre(tabuleiro, origem, destino) -> bool:
 
 def movimento_bispo(tabuleiro, origem, destino) -> bool:
     """
-    Função para o movimento ddos bispos;
+    Função para o movimento dos bispos;
     tabuleiro: matriz que vai representar o tabuleiro;
     origem: tupla com a posição de origem da peça;
     destino: tupla com a posição de destino da peça;
@@ -97,6 +100,6 @@ def movimento_dama(tabuleiro, origem, destino) -> bool:
     destino: tupla com a posição de destino da peça;
     retorna: True se o movimento for válido, ou False se o movimento for inválido.
     """
-    #Reaproveitando o código da torre e do bispo para executar o movimento da dama.
+    #Reaproveitando o código da torre e do bispo para executar o movimento da dama
     return movimento_bispo(tabuleiro, origem, destino) or movimento_torre(tabuleiro, origem, destino)
 
