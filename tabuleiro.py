@@ -1,3 +1,18 @@
+"""
+
+Representação combinada com o grupo:
+    - Tabuleiro: matriz 8x8 (lista de listas).
+    - Posição: tupla (linha, coluna), com índices de 0 a 7.
+      Linha 0 = 8ª fileira do xadrez (lado das pretas);
+      linha 7 = 1ª fileira (lado das brancas).
+    - Peças BRANCAS em MAIÚSCULAS e PRETAS em minúsculas:
+        T/t = torre, C/c = cavalo, B/b = bispo,
+        D/d = dama,  R/r = rei,    P/p = peão
+    - Casa vazia = "."
+"""
+
+# Letra da matriz -> ícone mostrado na tela.
+# Brancas: símbolo vazado. Pretas: símbolo cheio.
 icones = {
     "T": "♖", "C": "♘", "B": "♗", "D": "♕", "R": "♔", "P": "♙",
     "t": "♜", "c": "♞", "b": "♝", "d": "♛", "r": "♚", "p": "♟",
@@ -8,9 +23,25 @@ vazio = "."
 
 
 def criar_tabuleiro():
+    """
+    O que faz:
+        Cria o tabuleiro 8x8 com todas as peças nas posições iniciais.
+        As pretas (minúsculas) ficam nas linhas 0 e 1 e as brancas
+        (maiúsculas) nas linhas 6 e 7. As linhas 2 a 5 ficam vazias.
+
+    Entrada:
+        Nenhuma.
+
+    Saída:
+        list: matriz 8x8 (lista de 8 listas com 8 casas cada). Cada casa
+        contém a letra de uma peça ou o símbolo de casa vazia (".").
+        Cada chamada devolve um tabuleiro novo e independente.
+    """
 
     tabuleiro = []
 
+    # matriz 8x8 vazia: "linha" é criada de novo a cada volta,
+    # para que as 8 linhas sejam listas diferentes
     for i in range(8):
         linha = []
 
@@ -19,19 +50,32 @@ def criar_tabuleiro():
 
         tabuleiro.append(linha)
 
+    # ordem das peças da linha de trás (minúsculas = pretas)
     ordem = ["t", "c", "b", "d", "r", "b", "c", "t"]
 
     for coluna in range(8):
 
-        tabuleiro[0][coluna] = ordem[coluna]
-        tabuleiro[1][coluna] = "p"
-        tabuleiro[6][coluna] = "P"
-        tabuleiro[7][coluna] = ordem[coluna].upper()
+        tabuleiro[0][coluna] = ordem[coluna]            # pretas: peças
+        tabuleiro[1][coluna] = "p"                      # pretas: peões
+        tabuleiro[6][coluna] = "P"                      # brancas: peões
+        tabuleiro[7][coluna] = ordem[coluna].upper()    # brancas: peças
 
     return tabuleiro
 
 
 def mostrar_tabuleiro(tabuleiro):
+    """
+    O que faz:
+        Exibe o tabuleiro no terminal, com o ícone de cada peça, "." nas
+        casas vazias, letras de a a h nas colunas e números de 8 a 1 nas
+        linhas. Não altera o tabuleiro.
+
+    Entrada:
+        tabuleiro (list): matriz 8x8 com as letras das peças e ".".
+
+    Saída:
+        None: a função só imprime na tela, não devolve valor.
+    """
 
     print()
     print("    a b c d e f g h")
@@ -46,6 +90,7 @@ def mostrar_tabuleiro(tabuleiro):
             else:
                 casas.append(icones[peca])
 
+        # a linha 0 da matriz é a 8ª fileira do xadrez, por isso 8 - linha
         print(8 - linha, "|", " ".join(casas), "|", 8 - linha)
     print("   -----------------")
     print("    a b c d e f g h")
@@ -53,6 +98,19 @@ def mostrar_tabuleiro(tabuleiro):
 
 
 def posicao_valida(posicao):
+    """
+    O que faz:
+        Verifica se uma posição está dentro dos limites do tabuleiro
+        (linha e coluna entre 0 e 7). Também rejeita entradas que não
+        são uma tupla de dois números inteiros. Não olha as peças.
+
+    Entrada:
+        posicao (tuple): par (linha, coluna), por exemplo (2, 3).
+
+    Saída:
+        bool: True se a casa existe no tabuleiro; False se está fora dos
+        limites ou se a entrada não é uma tupla de dois inteiros.
+    """
 
     if not isinstance(posicao, tuple) or len(posicao) != 2:
         return False
@@ -70,10 +128,28 @@ def posicao_valida(posicao):
 
 
 def mover_peca(tabuleiro, origem: tuple, destino: tuple):
+    """
+    O que faz:
+        Move a peça da casa de origem para a casa de destino, alterando
+        o próprio tabuleiro: o destino passa a ter a peça e a origem fica
+        vazia. Se já havia uma peça no destino, ela é substituída (captura).
+        NÃO valida as regras do xadrez nem os limites do tabuleiro: isso é
+        feito por outros módulos (use posicao_valida antes de chamar).
+
+    Entrada:
+        tabuleiro (list): matriz 8x8.
+        origem (tuple): (linha, coluna) da peça que será movida.
+        destino (tuple): (linha, coluna) da casa para onde ela vai.
+
+    Saída:
+        str: o que estava na casa de destino antes do movimento, ou seja,
+        a peça capturada (por exemplo "p") ou "." se o destino estava vazio.
+    """
 
     linha_origem, coluna_origem = origem
     linha_destino, coluna_destino = destino
 
+    # guarda a peça e o conteúdo do destino ANTES de mexer no tabuleiro
     peca = tabuleiro[linha_origem][coluna_origem]
     removida = tabuleiro[linha_destino][coluna_destino]
 
