@@ -1,7 +1,5 @@
 # Xadrez Simplificado em Python
 
-# Xadrez Simplificado em Python
-
 Projeto Integrador de Lógica de Programação. Simulação de xadrez no terminal, com
 tabuleiro 8x8 (matriz), todas as peças, validação de movimentos, obstrução, capturas,
 controle de turnos e uma partida simulada.
