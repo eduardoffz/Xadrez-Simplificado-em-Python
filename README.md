@@ -29,10 +29,10 @@ xadrez/
 
 ## Integrantes
 
-- Integrante 1 – [nome]: `tabuleiro.py`
-- Integrante 2 – [nome]: `pecas_linha.py`
-- Integrante 3 – [nome]: `capturas.py`
-- Integrante 4 – [nome]: `peao.py`, `testes.py`
+Integrante 1 – Felipe Cassu Monteiro: tabuleiro.py
+Integrante 2 – Guilherme da Silva: pecas_linha.py
+Integrante 3 – Antonio Augusto: capturas.py
+Integrante 4 – Eduardo Ferreira: peao.py, testes.py
 
 ## Representação
 
