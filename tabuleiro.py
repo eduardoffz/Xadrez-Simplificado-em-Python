@@ -14,8 +14,8 @@ Representação combinada com o grupo:
 # Letra da matriz -> ícone mostrado na tela.
 # Brancas: símbolo vazado. Pretas: símbolo cheio.
 icones = {
-    "T": "♖", "C": "♘", "B": "♗", "D": "♕", "R": "♔", "P": "♙",
-    "t": "♜", "c": "♞", "b": "♝", "d": "♛", "r": "♚", "p": "♟",
+    "T": "♜", "C": "♞", "B": "♝", "D": "♛", "R": "♚", "P": "♟",
+    "t": "♖", "c": "♘", "b": "♗", "d": "♕", "r": "♔", "p": "♙",
 }
 
 # Fonte única do símbolo de casa vazia: os outros módulos importam esta constante.
