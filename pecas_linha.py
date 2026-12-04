@@ -1,3 +1,42 @@
+"""
+pecas_linha.py — Módulo das peças de movimento linear
+Integrante 2 — Projeto Integrador de Xadrez em Python
+
+Responsabilidades:
+    - Verificar se o caminho entre duas casas está livre (obstrução)
+    - Validar o movimento da torre, do bispo e da dama
+
+Funções:
+    caminho_livre(tabuleiro, origem, destino)
+        Confere se todas as casas ENTRE origem e destino estão vazias.
+        O destino não entra na checagem, para permitir capturas.
+        Pressupõe que o movimento já tem forma de reta ou diagonal.
+
+    movimento_torre(tabuleiro, origem, destino)
+        Válido se o movimento é em linha reta (horizontal ou vertical)
+        e o caminho está livre.
+
+    movimento_bispo(tabuleiro, origem, destino)
+        Válido se o movimento é em diagonal e o caminho está livre.
+
+    movimento_dama(tabuleiro, origem, destino)
+        Reaproveita o bispo e a torre: é válido se for movimento
+        de uma das duas.
+
+Convenções do grupo:
+    - Tabuleiro: matriz 8x8 acessada como tabuleiro[linha][coluna].
+    - Posição: tupla (linha, coluna), com índices de 0 a 7.
+    - Casa vazia: constante "vazio", importada de tabuleiro.py.
+
+Observações:
+    - As funções apenas respondem True/False; não alteram o tabuleiro.
+      Quem move a peça é mover_peca (tabuleiro.py).
+    - Os limites do tabuleiro são validados antes, em validar_jogada
+      (main.py), por meio de posicao_valida.
+    - O destino ocupado por peça da mesma cor é barrado em
+      validar_jogada, usando mesma_cor e captura_permitida (capturas.py).
+"""
+
 from tabuleiro import vazio
 
 
