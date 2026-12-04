@@ -80,6 +80,7 @@ Na tela, as peças aparecem como ícones (♖ ♘ ♗ ♕ ♔ ♙ para as branca
 - `validar_jogada()`: confere as regras de uma jogada, uma por vez.
 - `executar_jogada()`: valida, move ou captura, troca o turno e mostra o tabuleiro.
 - `simular_partida()`: executa a demonstração final.
+- `jogar_partida()`: partida interativa com o usuário.
 
 ## Demonstração
 
